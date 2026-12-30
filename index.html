@@ -55,7 +55,7 @@ button, a {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("1.jpeg");
+    background-image: url("IMG_7007 - Елизавета Смолькина.jpeg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -499,6 +499,215 @@ button, a {
 }
 
 /* =========================
+   СЛАЙДЕР ФОТО
+========================= */
+
+.photo-slider {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #000;
+    overflow: hidden;
+}
+
+.photo-slider-viewport {
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.photo-slider-viewport:active {
+    cursor: grabbing;
+}
+
+.photo-slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform .65s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+.photo-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: clamp(280px, 56.25vw, 900px);
+    max-height: 80vh;
+    overflow: hidden;
+    background: #111;
+}
+
+.photo-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+.photo-slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 54px;
+    height: 54px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 2;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    opacity: .85;
+    transition: opacity .3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.photo-slider-arrow:hover {
+    opacity: 1;
+}
+
+.photo-slider-arrow:active {
+    opacity: .6;
+}
+
+.photo-slider-arrow::before {
+    content: "";
+    width: 28px;
+    height: 28px;
+    border-top: 1px solid #fff;
+    border-right: 1px solid #fff;
+    transform: rotate(45deg);
+    display: block;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,.55));
+    transition: transform .25s ease;
+}
+
+.photo-slider-arrow.prev {
+    left: 14px;
+}
+
+.photo-slider-arrow.prev::before {
+    transform: rotate(-135deg);
+}
+
+.photo-slider-arrow.next {
+    right: 14px;
+}
+
+/* Планшеты */
+@media (max-width: 1024px) {
+    .photo-slide {
+        height: clamp(300px, 56.25vw, 700px);
+    }
+}
+
+/* Мобильные: портрет */
+@media (max-width: 600px) and (orientation: portrait) {
+    .photo-slide {
+        height: clamp(280px, 75vw, 520px);
+        max-height: 70vh;
+    }
+
+    .photo-slider-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    .photo-slider-arrow::before {
+        width: 20px;
+        height: 20px;
+    }
+
+    .photo-slider-arrow.prev {
+        left: 6px;
+    }
+
+    .photo-slider-arrow.next {
+        right: 6px;
+    }
+}
+
+/* Мобильные: ландшафт */
+@media (max-height: 500px) and (orientation: landscape) {
+    .photo-slide {
+        height: 85vh;
+        max-height: 400px;
+    }
+
+    .photo-slider-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .photo-slider-arrow::before {
+        width: 18px;
+        height: 18px;
+    }
+
+    .photo-slider-arrow.prev {
+        left: 6px;
+    }
+
+    .photo-slider-arrow.next {
+        right: 6px;
+    }
+}
+
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+    .photo-slider-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .photo-slider-arrow::before {
+        width: 18px;
+        height: 18px;
+    }
+
+    .photo-slider-arrow.prev {
+        left: 4px;
+    }
+
+    .photo-slider-arrow.next {
+        right: 4px;
+    }
+}
+
+/* Очень широкие экраны */
+@media (min-width: 2000px) {
+    .photo-slide {
+        height: 900px;
+        max-height: 82vh;
+    }
+
+    .photo-slider-arrow {
+        width: 64px;
+        height: 64px;
+    }
+
+    .photo-slider-arrow::before {
+        width: 32px;
+        height: 32px;
+    }
+
+    .photo-slider-arrow.prev {
+        left: 30px;
+    }
+
+    .photo-slider-arrow.next {
+        right: 30px;
+    }
+}
+
+/* =========================
    ПОДАРКИ И ПОЖЕЛАНИЯ
 ========================= */
 
@@ -783,10 +992,9 @@ button, a {
         font-size: 10px;
         letter-spacing: 1.3px;
     }
-}
 
-/* ПОДАРКИ НА МОБИЛЬНЫХ */
-@media (max-width: 600px) {
+    /* ПОДАРКИ */
+
     .gifts-section {
         padding: 70px 20px 80px;
     }
@@ -855,6 +1063,10 @@ button, a {
     .reveal {
         opacity: 1;
         transform: none;
+        transition: none;
+    }
+
+    .photo-slider-track {
         transition: none;
     }
 }
@@ -1280,6 +1492,62 @@ button, a {
 </section>
 
 
+<!-- СЛАЙДЕР ФОТО -->
+
+<section class="photo-slider" id="photos" aria-label="Фотогалерея">
+
+    <div class="photo-slider-viewport">
+        <div class="photo-slider-track" id="photoSliderTrack">
+
+            <div class="photo-slide">
+                <img src="IMG_6693 - Елизавета Смолькина.jpeg"
+                     alt="Свадебное фото 1"
+                     draggable="false"
+                     loading="lazy"
+                     decoding="async">
+            </div>
+
+            <div class="photo-slide">
+                <img src="IMG_6901 - Елизавета Смолькина.jpeg"
+                     alt="Свадебное фото 2"
+                     draggable="false"
+                     loading="lazy"
+                     decoding="async">
+            </div>
+
+            <div class="photo-slide">
+                <img src="IMG_6905 - Елизавета Смолькина.jpeg"
+                     alt="Свадебное фото 3"
+                     draggable="false"
+                     loading="lazy"
+                     decoding="async">
+            </div>
+
+            <div class="photo-slide">
+                <img src="IMG_6957 - Елизавета Смолькина.jpeg"
+                     alt="Свадебное фото 4"
+                     draggable="false"
+                     loading="lazy"
+                     decoding="async">
+            </div>
+
+            <div class="photo-slide">
+                <img src="IMG_6982 - Елизавета Смолькина.jpeg"
+                     alt="Свадебное фото 5"
+                     draggable="false"
+                     loading="lazy"
+                     decoding="async">
+            </div>
+
+        </div>
+    </div>
+
+    <button class="photo-slider-arrow prev" id="photoPrev" type="button" aria-label="Предыдущее фото"></button>
+    <button class="photo-slider-arrow next" id="photoNext" type="button" aria-label="Следующее фото"></button>
+
+</section>
+
+
 <!-- ПОДАРКИ И ПОЖЕЛАНИЯ -->
 
 <section class="gifts-section" id="gifts">
@@ -1537,6 +1805,133 @@ const observer = new IntersectionObserver((entries) => {
 revealElements.forEach(element => {
     observer.observe(element);
 });
+
+
+/* =========================
+   СЛАЙДЕР ФОТО
+========================= */
+
+(function () {
+    const track = document.getElementById('photoSliderTrack');
+
+    if (!track) return;
+
+    const slides = Array.from(track.children);
+    const prevButton = document.getElementById('photoPrev');
+    const nextButton = document.getElementById('photoNext');
+    const viewport = track.parentElement;
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchLocked = false;
+    let pointerStartX = 0;
+    let isPointerDown = false;
+
+    function goToSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+        goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+        goToSlide(currentIndex - 1);
+    }
+
+    if (prevButton) {
+        prevButton.addEventListener('click', prevSlide);
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener('click', nextSlide);
+    }
+
+    /* Свайп на мобильных */
+    viewport.addEventListener('touchstart', function (event) {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+        touchLocked = false;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', function (event) {
+        if (touchLocked) return;
+
+        const dx = event.touches[0].clientX - touchStartX;
+        const dy = event.touches[0].clientY - touchStartY;
+
+        // Если жест больше вертикальный — не мешаем прокрутке страницы
+        if (Math.abs(dy) > Math.abs(dx)) {
+            touchLocked = true;
+        }
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', function (event) {
+        if (touchLocked) return;
+
+        const touchEndX = event.changedTouches[0].clientX;
+        const difference = touchEndX - touchStartX;
+
+        if (Math.abs(difference) > 45) {
+            if (difference < 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+    }, { passive: true });
+
+    /* Перетаскивание мышью */
+    viewport.addEventListener('pointerdown', function (event) {
+        if (event.pointerType === 'mouse') {
+            isPointerDown = true;
+            pointerStartX = event.clientX;
+            try {
+                viewport.setPointerCapture(event.pointerId);
+            } catch (e) {}
+        }
+    });
+
+    viewport.addEventListener('pointerup', function (event) {
+        if (!isPointerDown) return;
+
+        isPointerDown = false;
+
+        const difference = event.clientX - pointerStartX;
+
+        if (Math.abs(difference) > 60) {
+            if (difference < 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+    });
+
+    viewport.addEventListener('pointercancel', function () {
+        isPointerDown = false;
+    });
+
+    /* Клавиатура — только когда слайдер в зоне видимости */
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+        const rect = viewport.getBoundingClientRect();
+        const visible = rect.top < window.innerHeight && rect.bottom > 0;
+
+        if (!visible) return;
+
+        if (event.key === 'ArrowLeft') {
+            prevSlide();
+        } else {
+            nextSlide();
+        }
+    });
+
+    goToSlide(0);
+})();
 
 
 /* =========================
