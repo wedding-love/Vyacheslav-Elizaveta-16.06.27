@@ -278,7 +278,8 @@ button, a {
 .countdown-section {
     width: 100%;
     padding: var(--section-pad) 20px;
-    background: #fff;
+    background: #292929;
+    color: #fff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -292,6 +293,7 @@ button, a {
     font-weight: 400;
     line-height: 1.15;
     margin-bottom: 45px;
+    color: #fff;
 }
 
 .countdown {
@@ -316,6 +318,7 @@ button, a {
     font-weight: 400;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+    color: #fff;
 }
 
 .countdown-label {
@@ -324,13 +327,13 @@ button, a {
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-top: 12px;
-    color: #777;
+    color: rgba(255,255,255,.65);
 }
 
 .countdown-divider {
     width: 1px;
     height: 55px;
-    background: #d8d8d8;
+    background: rgba(255,255,255,.3);
     flex-shrink: 0;
     margin: 0 12px;
 }
@@ -463,7 +466,7 @@ button, a {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(18px, 4vw, 42px);
+    gap: clamp(20px, 4.5vw, 46px);
     margin: 65px auto 35px;
 }
 
@@ -475,8 +478,8 @@ button, a {
 }
 
 .palette-circle {
-    width: clamp(48px, 7vw, 76px);
-    height: clamp(48px, 7vw, 76px);
+    width: clamp(56px, 7.5vw, 84px);
+    height: clamp(56px, 7.5vw, 84px);
     border-radius: 50%;
     border: 1px solid rgba(255,255,255,.4);
     transition: transform .4s ease;
@@ -540,8 +543,8 @@ button, a {
 .photo-slide {
     flex: 0 0 100%;
     width: 100%;
-    height: clamp(280px, 56.25vw, 900px);
-    max-height: 80vh;
+    height: clamp(300px, 62vw, 960px);
+    max-height: 85vh;
     overflow: hidden;
     background: #111;
 }
@@ -612,15 +615,15 @@ button, a {
 /* Планшеты */
 @media (max-width: 1024px) {
     .photo-slide {
-        height: clamp(300px, 56.25vw, 700px);
+        height: clamp(320px, 62vw, 780px);
     }
 }
 
 /* Мобильные: портрет */
 @media (max-width: 600px) and (orientation: portrait) {
     .photo-slide {
-        height: clamp(280px, 75vw, 520px);
-        max-height: 70vh;
+        height: clamp(300px, 82vw, 580px);
+        max-height: 78vh;
     }
 
     .photo-slider-arrow {
@@ -645,8 +648,8 @@ button, a {
 /* Мобильные: ландшафт */
 @media (max-height: 500px) and (orientation: landscape) {
     .photo-slide {
-        height: 85vh;
-        max-height: 400px;
+        height: 88vh;
+        max-height: 460px;
     }
 
     .photo-slider-arrow {
@@ -692,8 +695,8 @@ button, a {
 /* Очень широкие экраны */
 @media (min-width: 2000px) {
     .photo-slide {
-        height: 900px;
-        max-height: 82vh;
+        height: 980px;
+        max-height: 86vh;
     }
 
     .photo-slider-arrow {
@@ -971,13 +974,13 @@ button, a {
     }
 
     .dresscode-palette {
-        gap: clamp(12px, 4vw, 22px);
+        gap: clamp(8px, 2.5vw, 22px);
         margin: 48px auto 25px;
     }
 
     .palette-circle {
-        width: clamp(43px, 12vw, 59px);
-        height: clamp(43px, 12vw, 59px);
+        width: clamp(46px, 13vw, 64px);
+        height: clamp(46px, 13vw, 64px);
     }
 
     .palette-item { gap: 0; }
@@ -1031,11 +1034,11 @@ button, a {
     .program-time { font-size: 37px; }
     .program-description { font-size: 14px; }
 
-    .dresscode-palette { gap: 10px; }
+    .dresscode-palette { gap: 8px; }
 
     .palette-circle {
-        width: 43px;
-        height: 43px;
+        width: 46px;
+        height: 46px;
     }
 }
 
@@ -1059,23 +1062,6 @@ button, a {
     .photo-slider-track {
         transition: none;
     }
-}
-
-/* =========================
-   ФОТО ПЕРЕД АНКЕТОЙ
-========================= */
-
-.guest-photo {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 550px;
-    background-color: #111;
-    background-image:
-        url("2.jpeg"),
-        url("IMG_6957 - Елизавета Смолькина.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
 /* =========================
@@ -1250,11 +1236,6 @@ button, a {
 }
 
 @media (max-width: 600px) {
-    .guest-photo {
-        aspect-ratio: 4 / 3;
-        max-height: 60vh;
-    }
-
     .guest-title { font-size: 58px; }
 
     .guest-intro {
@@ -1596,9 +1577,6 @@ button, a {
 
 </section>
 
-
-<!-- ФОТО ПЕРЕД АНКЕТОЙ -->
-<section class="guest-photo" aria-label="Свадебная фотография"></section>
 
 <!-- АНКЕТА ГОСТЯ -->
 <section class="guest-section" id="guest">
