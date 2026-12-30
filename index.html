@@ -13,6 +13,10 @@
 
 <style>
 
+:root {
+    --section-pad: clamp(70px, 8vw, 110px);
+}
+
 /* ОСНОВА */
 
 * {
@@ -59,7 +63,6 @@ button, a {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    filter: grayscale(100%);
     transform: scale(1.06);
     animation: photoAppear 2s ease forwards;
 }
@@ -173,7 +176,7 @@ button, a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 65px 0 0;
+    padding: var(--section-pad) 0 0;
     overflow: hidden;
 }
 
@@ -213,8 +216,8 @@ button, a {
 .location {
     width: 100%;
     min-height: 0;
-    margin: 90px 0 0;
-    padding: clamp(55px, 8vw, 105px) 30px;
+    margin: var(--section-pad) 0 0;
+    padding: var(--section-pad) 30px;
     border-radius: 0;
     background: #292929;
     color: #fff;
@@ -274,8 +277,7 @@ button, a {
 
 .countdown-section {
     width: 100%;
-    min-height: 430px;
-    padding: 105px 20px 110px;
+    padding: var(--section-pad) 20px;
     background: #fff;
     display: flex;
     flex-direction: column;
@@ -340,7 +342,7 @@ button, a {
 .program-section {
     width: 100%;
     background: #fff;
-    padding: 65px 4% 110px;
+    padding: var(--section-pad) 4%;
     color: #292929;
 }
 
@@ -367,6 +369,10 @@ button, a {
     column-gap: 35px;
     align-items: start;
     margin-bottom: 65px;
+}
+
+.program-item:last-child {
+    margin-bottom: 0;
 }
 
 .program-line {
@@ -402,8 +408,7 @@ button, a {
 .dresscode-section {
     position: relative;
     width: 100%;
-    min-height: 680px;
-    padding: 100px 25px 110px;
+    padding: var(--section-pad) 25px;
     background: #292929;
     color: #fff;
     overflow: hidden;
@@ -475,18 +480,21 @@ button, a {
     border-radius: 50%;
     border: 1px solid rgba(255,255,255,.4);
     transition: transform .4s ease;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .palette-item:hover .palette-circle {
     transform: translateY(-6px);
 }
 
-/* Old money palette: чёрный, шоколадный, шампань, красный, бургунди */
-.palette-1 { background: #000000; }
-.palette-2 { background: #5a3a2a; }
-.palette-3 { background: #f1e1c6; }
-.palette-4 { background: #b22222; }
-.palette-5 { background: #6b1f2a; }
+/* Фото-кружки палитры */
+.palette-1 { background-image: url("IMG_7849 - Елизавета Смолькина.jpeg"); }
+.palette-2 { background-image: url("IMG_7850 - Елизавета Смолькина.jpeg"); }
+.palette-3 { background-image: url("IMG_7851 - Елизавета Смолькина.jpeg"); }
+.palette-4 { background-image: url("IMG_7853 - Елизавета Смолькина.jpeg"); }
+.palette-5 { background-image: url("IMG_7857 - Елизавета Смолькина.jpeg"); }
 
 .dresscode-note {
     margin-top: 45px;
@@ -708,14 +716,14 @@ button, a {
 }
 
 /* =========================
-   ПОДАРКИ И ПОЖЕЛАНИЯ
+   ПОЖЕЛАНИЯ
 ========================= */
 
 .gifts-section {
     width: 100%;
     background: #fff;
     color: #292929;
-    padding: 100px 20px 110px;
+    padding: var(--section-pad) 20px;
     text-align: center;
 }
 
@@ -815,10 +823,6 @@ button, a {
         grid-template-columns: 22% 1fr;
         column-gap: 25px;
     }
-
-    .dresscode-section {
-        min-height: 620px;
-    }
 }
 
 /* =========================
@@ -849,8 +853,8 @@ button, a {
     /* ПРИГЛАШЕНИЕ */
 
     .invitation {
-        padding: 55px 0 0;
         min-height: auto;
+        padding: var(--section-pad) 0 0;
     }
 
     .invitation-text { padding: 0 15px; }
@@ -871,10 +875,7 @@ button, a {
 
     .location {
         width: 100%;
-        margin: 100px 0 0;
-        padding: 65px 20px;
-        min-height: 0;
-        border-radius: 0;
+        padding: var(--section-pad) 20px;
     }
 
     .location-title {
@@ -897,11 +898,6 @@ button, a {
 
     /* ТАЙМЕР */
 
-    .countdown-section {
-        min-height: 360px;
-        padding: 80px 12px 85px;
-    }
-
     .countdown-title {
         font-size: clamp(31px, 8vw, 39px);
         margin-bottom: 35px;
@@ -922,7 +918,7 @@ button, a {
 
     /* ПРОГРАММА */
 
-    .program-section { padding: 55px 20px 75px; }
+    .program-section { padding: var(--section-pad) 20px; }
 
     .program-title {
         font-size: 42px;
@@ -955,8 +951,7 @@ button, a {
     /* ДРЕСС-КОД */
 
     .dresscode-section {
-        min-height: 590px;
-        padding: 85px 25px;
+        padding: var(--section-pad) 25px;
     }
 
     .dresscode-section::before { inset: 14px; }
@@ -993,10 +988,10 @@ button, a {
         letter-spacing: 1.3px;
     }
 
-    /* ПОДАРКИ */
+    /* ПОЖЕЛАНИЯ */
 
     .gifts-section {
-        padding: 70px 20px 80px;
+        padding: var(--section-pad) 20px;
     }
 
     .gifts-title {
@@ -1020,11 +1015,6 @@ button, a {
     .names { font-size: 32px; }
     .subtitle { font-size: 22px; }
     .wedding-date { font-size: 34px; }
-
-    .location {
-        padding: 60px 15px;
-        margin-top: 60px;
-    }
 
     .location-title { font-size: 42px; }
 
@@ -1077,9 +1067,12 @@ button, a {
 
 .guest-photo {
     width: 100%;
-    aspect-ratio: 1.2 / 1;
-    max-height: 850px;
-    background-image: url("2.jpeg");
+    aspect-ratio: 16 / 9;
+    max-height: 550px;
+    background-color: #111;
+    background-image:
+        url("2.jpeg"),
+        url("IMG_6957 - Елизавета Смолькина.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1093,7 +1086,7 @@ button, a {
     width: 100%;
     background: #fff;
     color: #292929;
-    padding: 100px 20px 60px;
+    padding: var(--section-pad) 20px;
 }
 
 .guest-container {
@@ -1258,12 +1251,8 @@ button, a {
 
 @media (max-width: 600px) {
     .guest-photo {
-        aspect-ratio: 1 / 1;
-        max-height: none;
-    }
-
-    .guest-section {
-        padding: 75px 22px 45px;
+        aspect-ratio: 4 / 3;
+        max-height: 60vh;
     }
 
     .guest-title { font-size: 58px; }
@@ -1462,23 +1451,23 @@ button, a {
         <div class="dresscode-palette">
 
             <div class="palette-item">
-                <div class="palette-circle palette-1"></div>
+                <div class="palette-circle palette-1" role="img" aria-label="Палитра: оттенок 1"></div>
             </div>
 
             <div class="palette-item">
-                <div class="palette-circle palette-2"></div>
+                <div class="palette-circle palette-2" role="img" aria-label="Палитра: оттенок 2"></div>
             </div>
 
             <div class="palette-item">
-                <div class="palette-circle palette-3"></div>
+                <div class="palette-circle palette-3" role="img" aria-label="Палитра: оттенок 3"></div>
             </div>
 
             <div class="palette-item">
-                <div class="palette-circle palette-4"></div>
+                <div class="palette-circle palette-4" role="img" aria-label="Палитра: оттенок 4"></div>
             </div>
 
             <div class="palette-item">
-                <div class="palette-circle palette-5"></div>
+                <div class="palette-circle palette-5" role="img" aria-label="Палитра: оттенок 5"></div>
             </div>
 
         </div>
@@ -1489,6 +1478,21 @@ button, a {
 
     </div>
 
+</section>
+
+
+<!-- ПОЖЕЛАНИЯ -->
+
+<section class="gifts-section" id="gifts">
+    <div class="gifts-container reveal">
+        <h2 class="gifts-title">ПОЖЕЛАНИЯ</h2>
+        <div class="gifts-decoration"></div>
+        <p class="gifts-text">
+            Ваше присутствие — самый ценный подарок.
+            Будем благодарны за конверты, которые приблизят нас
+            к общей цели — собственному жилью.
+        </p>
+    </div>
 </section>
 
 
@@ -1545,21 +1549,6 @@ button, a {
     <button class="photo-slider-arrow prev" id="photoPrev" type="button" aria-label="Предыдущее фото"></button>
     <button class="photo-slider-arrow next" id="photoNext" type="button" aria-label="Следующее фото"></button>
 
-</section>
-
-
-<!-- ПОДАРКИ И ПОЖЕЛАНИЯ -->
-
-<section class="gifts-section" id="gifts">
-    <div class="gifts-container reveal">
-        <h2 class="gifts-title">ПОДАРКИ И ПОЖЕЛАНИЯ</h2>
-        <div class="gifts-decoration"></div>
-        <p class="gifts-text">
-            Ваше присутствие — самый ценный подарок.
-            Будем благодарны за конверты, которые приблизят нас
-            к общей цели — собственному жилью.
-        </p>
-    </div>
 </section>
 
 
