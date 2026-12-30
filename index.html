@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
+<!-- ===== STEP 2: Pageclip stylesheet ===== -->
+<link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
+
 <style>
 
 :root {
@@ -1225,10 +1228,18 @@ button, a {
     letter-spacing: 2px;
     cursor: pointer;
     transition: background .3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .guest-submit:hover {
     background: #555;
+}
+
+.guest-submit:disabled {
+    cursor: default;
+    opacity: .7;
 }
 
 .guest-success {
@@ -1251,6 +1262,30 @@ button, a {
     .guest-question-title { font-size: 26px; }
 
     .guest-form { gap: 36px; }
+}
+
+/* ============================================================
+   СКРЫТИЕ АРТЕФАКТОВ PAGECLIP
+   ============================================================ */
+
+.pageclip-overlay,
+.pageclip-thankyou,
+.pageclip-form--success,
+.pageclip-form__success,
+div[data-pageclip-target="thankyou"],
+div[data-pageclip-target="overlay"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    position: static !important;
 }
 
 </style>
@@ -1362,50 +1397,6 @@ button, a {
                 <p class="program-description">
                     Приветственные напитки,<br>
                     лёгкие закуски и первые фотографии
-                </p>
-            </div>
-        </div>
-
-        <div class="program-item reveal">
-            <div class="program-line"></div>
-            <div class="program-info">
-                <h3 class="program-time">15:00 Церемония</h3>
-                <p class="program-description">
-                    Выездная регистрация брака<br>
-                    под открытым небом
-                </p>
-            </div>
-        </div>
-
-        <div class="program-item reveal">
-            <div class="program-line"></div>
-            <div class="program-info">
-                <h3 class="program-time">16:00 Поздравления</h3>
-                <p class="program-description">
-                    Шампанское, объятия<br>
-                    и фотосессия с гостями
-                </p>
-            </div>
-        </div>
-
-        <div class="program-item reveal">
-            <div class="program-line"></div>
-            <div class="program-info">
-                <h3 class="program-time">18:00 Свадебный ужин</h3>
-                <p class="program-description">
-                    Праздничный банкет,<br>
-                    тёплые слова и танцы
-                </p>
-            </div>
-        </div>
-
-        <div class="program-item reveal">
-            <div class="program-line"></div>
-            <div class="program-info">
-                <h3 class="program-time">23:00 Финал вечера</h3>
-                <p class="program-description">
-                    Завершающий танец<br>
-                    и праздничный салют
                 </p>
             </div>
         </div>
@@ -1595,7 +1586,13 @@ button, a {
             Пожалуйста, подтвердите своё присутствие до конца марта 2027.
         </p>
 
-        <form class="guest-form" id="guestForm">
+        <!-- ===== STEP 3: Pageclip form ===== -->
+        <form
+            action="https://send.pageclip.co/f0r66g10phUid58D3ljuRRjhhBf4QxWX/Answers"
+            class="guest-form pageclip-form"
+            method="post"
+            id="guestForm"
+        >
 
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
@@ -1679,8 +1676,8 @@ button, a {
                 >
             </fieldset>
 
-            <button class="guest-submit reveal" type="submit">
-                ОТПРАВИТЬ ОТВЕТ
+            <button class="guest-submit pageclip-form__submit reveal" type="submit">
+                <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
 
@@ -1690,6 +1687,9 @@ button, a {
     </div>
 </section>
 
+
+<!-- ===== STEP 1: Pageclip script перед </body> ===== -->
+<script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
 
@@ -1906,33 +1906,42 @@ revealElements.forEach(element => {
 })();
 
 
-/* =========================
-   АНКЕТА ГОСТЯ
-========================= */
+/* ============================================================
+   АНКЕТА + PAGECLIP
+   ============================================================ */
 
-const guestForm = document.getElementById('guestForm');
+const guestForm    = document.getElementById('guestForm');
+const guestSuccess = document.getElementById('guestSuccess');
+
+let successShown = false;
+
+function showSuccess() {
+    if (successShown) return;
+    successShown = true;
+    guestForm.style.display = 'none';
+    guestSuccess.style.display = 'block';
+    guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
 if (guestForm) {
-    guestForm.addEventListener('submit', function(event) {
-        event.preventDefault();
 
-        const formData = new FormData(guestForm);
-
-        const guest = {
-            name: formData.get('guestName'),
-            attendance: formData.get('attendance'),
-            drinks: formData.getAll('drinks'),
-            allergies: formData.get('allergies'),
-            wishes: formData.get('wishes')
-        };
-
-        // Ответ пока выводится в консоль браузера.
-        // Для получения ответов от гостей подключите Google Sheets или Firebase.
-        console.log('Ответ гостя:', guest);
-
-        guestForm.style.display = 'none';
-        document.getElementById('guestSuccess').style.display = 'block';
+    /* ---- 1) основной слушатель — событие Pageclip ---- */
+    guestForm.addEventListener('pageclip-form-submit', function(event) {
+        if (event.detail && event.detail.success) {
+            showSuccess();
+        }
     });
+
+    /* ---- 2) fallback — MutationObserver ---- */
+    const pcObserver = new MutationObserver(() => {
+        if (guestForm.classList.contains('pageclip-form--success') ||
+            guestForm.classList.contains('pageclip-form__success')) {
+            showSuccess();
+            pcObserver.disconnect();
+        }
+    });
+
+    pcObserver.observe(guestForm, { attributes: true, childList: true, subtree: true });
 }
 
 </script>
