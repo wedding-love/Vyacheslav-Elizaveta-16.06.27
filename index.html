@@ -543,8 +543,8 @@ button, a {
 .photo-slide {
     flex: 0 0 100%;
     width: 100%;
-    height: clamp(300px, 62vw, 960px);
-    max-height: 85vh;
+    height: clamp(340px, 68vw, 1050px);
+    max-height: 88vh;
     overflow: hidden;
     background: #111;
 }
@@ -615,15 +615,15 @@ button, a {
 /* Планшеты */
 @media (max-width: 1024px) {
     .photo-slide {
-        height: clamp(320px, 62vw, 780px);
+        height: clamp(360px, 68vw, 860px);
     }
 }
 
 /* Мобильные: портрет */
 @media (max-width: 600px) and (orientation: portrait) {
     .photo-slide {
-        height: clamp(300px, 82vw, 580px);
-        max-height: 78vh;
+        height: clamp(340px, 92vw, 640px);
+        max-height: 82vh;
     }
 
     .photo-slider-arrow {
@@ -648,8 +648,8 @@ button, a {
 /* Мобильные: ландшафт */
 @media (max-height: 500px) and (orientation: landscape) {
     .photo-slide {
-        height: 88vh;
-        max-height: 460px;
+        height: 92vh;
+        max-height: 500px;
     }
 
     .photo-slider-arrow {
@@ -695,8 +695,8 @@ button, a {
 /* Очень широкие экраны */
 @media (min-width: 2000px) {
     .photo-slide {
-        height: 980px;
-        max-height: 86vh;
+        height: 1120px;
+        max-height: 90vh;
     }
 
     .photo-slider-arrow {
@@ -1477,7 +1477,52 @@ button, a {
 </section>
 
 
-<!-- СЛАЙДЕР ФОТО -->
+<!-- ТАЙМЕР -->
+
+<section class="countdown-section">
+
+    <div class="reveal">
+
+        <h2 class="countdown-title">
+            До нашей свадьбы осталось
+        </h2>
+
+        <div class="countdown" id="countdown">
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">000</span>
+                <span class="countdown-label">Дней</span>
+            </div>
+
+            <div class="countdown-divider"></div>
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Часов</span>
+            </div>
+
+            <div class="countdown-divider"></div>
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Минут</span>
+            </div>
+
+            <div class="countdown-divider"></div>
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Секунд</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- СЛАЙДЕР ФОТО (ПЕРЕД АНКЕТОЙ) -->
 
 <section class="photo-slider" id="photos" aria-label="Фотогалерея">
 
@@ -1529,51 +1574,6 @@ button, a {
 
     <button class="photo-slider-arrow prev" id="photoPrev" type="button" aria-label="Предыдущее фото"></button>
     <button class="photo-slider-arrow next" id="photoNext" type="button" aria-label="Следующее фото"></button>
-
-</section>
-
-
-<!-- ТАЙМЕР -->
-
-<section class="countdown-section">
-
-    <div class="reveal">
-
-        <h2 class="countdown-title">
-            До нашей свадьбы осталось
-        </h2>
-
-        <div class="countdown" id="countdown">
-
-            <div class="countdown-item">
-                <span class="countdown-number" id="days">000</span>
-                <span class="countdown-label">Дней</span>
-            </div>
-
-            <div class="countdown-divider"></div>
-
-            <div class="countdown-item">
-                <span class="countdown-number" id="hours">00</span>
-                <span class="countdown-label">Часов</span>
-            </div>
-
-            <div class="countdown-divider"></div>
-
-            <div class="countdown-item">
-                <span class="countdown-number" id="minutes">00</span>
-                <span class="countdown-label">Минут</span>
-            </div>
-
-            <div class="countdown-divider"></div>
-
-            <div class="countdown-item">
-                <span class="countdown-number" id="seconds">00</span>
-                <span class="countdown-label">Секунд</span>
-            </div>
-
-        </div>
-
-    </div>
 
 </section>
 
