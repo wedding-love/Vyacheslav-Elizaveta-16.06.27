@@ -543,8 +543,8 @@ button, a {
 .photo-slide {
     flex: 0 0 100%;
     width: 100%;
-    height: clamp(340px, 68vw, 1050px);
-    max-height: 88vh;
+    height: clamp(380px, 76vw, 1150px);
+    max-height: 92vh;
     overflow: hidden;
     background: #111;
 }
@@ -615,15 +615,15 @@ button, a {
 /* Планшеты */
 @media (max-width: 1024px) {
     .photo-slide {
-        height: clamp(360px, 68vw, 860px);
+        height: clamp(400px, 76vw, 940px);
     }
 }
 
 /* Мобильные: портрет */
 @media (max-width: 600px) and (orientation: portrait) {
     .photo-slide {
-        height: clamp(340px, 92vw, 640px);
-        max-height: 82vh;
+        height: clamp(380px, 100vw, 700px);
+        max-height: 85vh;
     }
 
     .photo-slider-arrow {
@@ -648,8 +648,8 @@ button, a {
 /* Мобильные: ландшафт */
 @media (max-height: 500px) and (orientation: landscape) {
     .photo-slide {
-        height: 92vh;
-        max-height: 500px;
+        height: 95vh;
+        max-height: 560px;
     }
 
     .photo-slider-arrow {
@@ -673,6 +673,11 @@ button, a {
 
 /* Очень узкие экраны */
 @media (max-width: 360px) {
+    .photo-slide {
+        height: clamp(340px, 105vw, 560px);
+        max-height: 82vh;
+    }
+
     .photo-slider-arrow {
         width: 40px;
         height: 40px;
@@ -695,8 +700,8 @@ button, a {
 /* Очень широкие экраны */
 @media (min-width: 2000px) {
     .photo-slide {
-        height: 1120px;
-        max-height: 90vh;
+        height: 1220px;
+        max-height: 92vh;
     }
 
     .photo-slider-arrow {
@@ -1530,7 +1535,7 @@ button, a {
         <div class="photo-slider-track" id="photoSliderTrack">
 
             <div class="photo-slide">
-                <img src="IMG_6693 - Елизавета Смолькина.jpeg"
+                <img src="IMG_6982 - Елизавета Смолькина.jpeg"
                      alt="Свадебное фото 1"
                      draggable="false"
                      loading="lazy"
@@ -1538,7 +1543,7 @@ button, a {
             </div>
 
             <div class="photo-slide">
-                <img src="IMG_6901 - Елизавета Смолькина.jpeg"
+                <img src="IMG_6957 - Елизавета Смолькина.jpeg"
                      alt="Свадебное фото 2"
                      draggable="false"
                      loading="lazy"
@@ -1554,7 +1559,7 @@ button, a {
             </div>
 
             <div class="photo-slide">
-                <img src="IMG_6957 - Елизавета Смолькина.jpeg"
+                <img src="IMG_6901 - Елизавета Смолькина.jpeg"
                      alt="Свадебное фото 4"
                      draggable="false"
                      loading="lazy"
@@ -1562,7 +1567,7 @@ button, a {
             </div>
 
             <div class="photo-slide">
-                <img src="IMG_6982 - Елизавета Смолькина.jpeg"
+                <img src="IMG_6693 - Елизавета Смолькина.jpeg"
                      alt="Свадебное фото 5"
                      draggable="false"
                      loading="lazy"
